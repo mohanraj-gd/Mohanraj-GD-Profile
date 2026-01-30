@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mohanraj – Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #05050a;
+      --bg-mid: #161636;
+      --accent: #ff4b8b;
+      --accent-2: #40e0d0;
+      --text-main: #f5f5f5;
+      --text-muted: #a0a0b2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #161636 0, #05050a 45%, #010106 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background orbs */
+    .bg-orbit {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.5;
+      mix-blend-mode: screen;
+      animation: float 22s infinite alternate ease-in-out;
+    }
+
+    .orb:nth-child(1) {
+      background: #ff4b8b;
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb:nth-child(2) {
+      background: #40e0d0;
+      bottom: -120px;
+      right: -60px;
+      animation-duration: 26s;
+    }
+
+    .orb:nth-child(3) {
+      background: #7b5cff;
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      animation-duration: 32s;
+    }
+
+    @keyframes float {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(40px, -30px, 0) scale(1.08); }
+      100% { transform: translate3d(-30px, 40px, 0) scale(0.95); }
+    }
+
+    /* Page layout */
+    .wrapper {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-label .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255, 75, 139, 0.7);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Panels container for horizontal slide */
+    .panels {
+      position: relative;
+      min-height: 360px;
+    }
+
+    .panel {
+      position: absolute;
+      inset: 0;
+      margin: 0 auto;
+      max-width: 980px;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    /* HERO panel (centered content) */
+    .hero {
+      max-width: 720px;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .hero.active {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .hero.hidden-left {
+      transform: translateX(-120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hero.hidden-right {
+      transform: translateX(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* WORK panel */
+    .work-panel {
+      text-align: left;
+    }
+
+    .work-panel.hidden {
+      transform: translateX(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .work-panel.active {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ABOUT panel */
+    .about-panel {
+      text-align: left;
+    }
+
+    .about-panel.hidden {
+      transform: translateX(-120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .about-panel.active {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Hero typography */
+    h1 {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    h1 .highlight {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+    }
+
+    h1 .highlight::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0.7;
+    }
+
+    .role-line {
+      margin-top: 10px;
+      font-size: clamp(1.3rem, 3.4vw, 1.6rem);
+      color: var(--text-muted);
+    }
+
+    .role-static {
+      opacity: 0.7;
+    }
+
+    #role-text {
+      display: inline-block;
+      margin-left: 6px;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 600;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .subtitle-wrapper {
+      max-width: 680px;
+      margin: 20px auto 28px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-height: 5.4em;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: none;
+      opacity: 0.9;
+    }
+
+    .subtitle::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .subtitle strong {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .cta-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      position: relative;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      color: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05050a;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent 60%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      backdrop-filter: blur(16px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-2);
+    }
+
+    .btn-primary .icon,
+    .btn-ghost .icon {
+      font-size: 1.1rem;
+      transform: translateY(1px);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px 30px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item .label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      margin-bottom: 4px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .meta-item .value {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* Section header (used for Work & About) */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Work grid styles reused */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .work-tile {
+      background: rgba(8, 8, 20, 0.9);
+      border-radius: 16px;
+      padding: 10px 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .work-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      border-color: rgba(255, 75, 139, 0.5);
+    }
+
+    .work-thumb {
+      position: relative;
+      width: 100%;
+      height: 90px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111827;
+      margin-bottom: 8px;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform 0.4s ease;
+    }
+
+    .work-tile:hover .work-thumb img {
+      transform: scale(1.07);
+    }
+
+    .work-tools-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,5,15,0.9), rgba(5,5,15,0.2));
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 6px 8px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .work-thumb:hover .work-tools-overlay,
+    .work-tile:hover .work-tools-overlay {
+      opacity: 1;
+    }
+
+    .work-tile-title {
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .work-tile-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .work-tag {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(192, 192, 216, 0.9);
+    }
+
+    .btn-back {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+    }
+
+    /* About section cards */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .about-card {
+      background: rgba(8, 8, 20, 0.95);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      font-size: 0.9rem;
+    }
+
+    .about-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Contact card in About */
+    .about-contact-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px; /* square-ish */
+      overflow: hidden;
+      background: #111827;
+      margin-bottom: 10px;
+    }
+
+    .about-contact-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .contact-line {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    /* Skill progress bars */
+    .skill-row {
+      margin-bottom: 8px;
+    }
+
+    .skill-name {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .skill-bar {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      position: absolute;
+      inset: 0;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: inherit;
+      animation: fillBar 1.2s ease forwards;
+    }
+
+    @keyframes fillBar {
+      from { width: 0; }
+      to   { width: var(--level, 80%); }
+    }
+
+    .about-list {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      list-style: none;
+    }
+
+    .about-list li + li {
+      margin-top: 6px;
+    }
+
+    .about-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Fullscreen image viewer (for gallery) */
+    .fullscreen-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .fullscreen-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .fullscreen-img {
+      max-width: 95vw;
+      max-height: 95vh;
+    }
+
+    /* Gallery modal */
+    .gallery-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 11;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .gallery-modal {
+      background: rgba(10, 10, 24, 0.98);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      max-width: 960px;
+      width: 96%;
+      max-height: 90vh;
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .gallery-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .gallery-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .gallery-body {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr);
+      gap: 12px;
+      align-items: stretch;
+      max-height: 70vh;
+    }
+
+    .gallery-main {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #020617;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-main img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+
+    .gallery-thumb {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      height: 70px;
+      background: #020617;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-thumb.active {
+      border-color: var(--accent-2);
+    }
+
+    @media (max-width: 800px) {
+      .gallery-body {
+        grid-template-columns: 1fr;
+        max-height: 70vh;
+      }
+      .gallery-thumbs {
+        flex-direction: row;
+        overflow-y: hidden;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .gallery-thumb {
+        height: 70px;
+        min-width: 90px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrapper {
+        padding-top: 24px;
+      }
+      header {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .role-line {
+        font-size: 1.3rem;
+      }
+      .subtitle {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Glowing animated background -->
+  <div class="bg-orbit">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <div class="wrapper">
+    <header>
+      <div class="logo">
+        MOHAN<span>.</span>GD
+      </div>
+
+      <div class="header-label">
+        <span class="dot"></span>
+        Available for creative projects
+      </div>
+    </header>
+
+    <main>
+      <div class="panels">
+        <!-- HERO PANEL -->
+        <section class="panel hero active" id="hero-panel" aria-label="Introduction">
+          <h1 style="padding-top: 20%;">
+            Hi there! I'm <span class="highlight">Mohanraj</span>
+            <div class="role-line">
+              <span class="role-static">I'm a</span>
+              <span id="role-text">Graphic Designer</span>
+            </div>
+          </h1>
+
+          <div class="subtitle-wrapper">
+            <p class="subtitle">
+              I am a dedicated Graphic Designer with eight years of experience in the design industry.
+              I hold a Bachelor’s degree in Computer Science and a Diploma in Graphic &amp; Web Design.
+              I am proficient in tools such as <strong>Photoshop</strong>, <strong>Illustrator</strong>,
+              <strong>InDesign</strong>, <strong>Dreamweaver</strong>, <strong>XD</strong>,
+              <strong>Premiere Pro</strong>, <strong>After Effects</strong>, <strong>Figma</strong>,
+              and <strong>Ceros</strong>. I also have solid experience in front-end development,
+              particularly with <strong>HTML/CSS</strong>, <strong>Bootstrap</strong>,
+              <strong>JavaScript</strong>, and <strong>jQuery</strong>.
+            </p>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" id="btn-view-work">
+              <span>View My Work</span>
+              <span class="icon">↗</span>
+            </button>
+
+            <button class="btn-ghost" id="btn-about">
+              <span>About Me</span>
+              <span class="icon">★</span>
+            </button>
+          </div>
+
+          <div class="meta">
+            <div class="meta-item">
+              <span class="label">Specialty</span>
+              <span class="value">Branding · Social Media · Layout · Front-End</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- WORK PANEL -->
+        <section class="panel work-panel hidden" id="work-panel" aria-label="Selected projects">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Selected Work</div>
+              <div class="section-subtitle">A quick overview of branding, posters, and digital campaigns.</div>
+            </div>
+            <button class="btn-back" id="btn-back-work">
+              ← Back to intro
+            </button>
+          </div>
+
+          <div class="work-grid" id="work-grid">
+            <!-- 10 tiles (clickable for gallery) -->
+            <div class="work-tile" data-project="0">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Brand Identity – Studio Nova" />
+                  <div class="work-tools-overlay">Illustrator · Photoshop</div>
+                </div>
+                <div class="work-tile-title">Brand Identity – Studio Nova</div>
+                <div class="work-tile-text">Logo, colors, and social toolkit for a creative studio.</div>
+              </div>
+              <div class="work-tag">Branding</div>
+            </div>
+
+            <div class="work-tile" data-project="1">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=800&q=80" alt="Night Lights Poster Series" />
+                  <div class="work-tools-overlay">Photoshop · After Effects</div>
+                </div>
+                <div class="work-tile-title">Night Lights Poster Series</div>
+                <div class="work-tile-text">High-contrast poster set for a music event.</div>
+              </div>
+              <div class="work-tag">Posters</div>
+            </div>
+
+            <div class="work-tile" data-project="2">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=80" alt="Daily Brew Social Pack" />
+                  <div class="work-tools-overlay">Figma · Photoshop</div>
+                </div>
+                <div class="work-tile-title">Daily Brew Social Pack</div>
+                <div class="work-tile-text">Instagram grid and story templates for a coffee brand.</div>
+              </div>
+              <div class="work-tag">Social Media</div>
+            </div>
+
+            <div class="work-tile" data-project="3">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80" alt="TechFlow Landing Page" />
+                  <div class="work-tools-overlay">Figma · HTML/CSS</div>
+                </div>
+                <div class="work-tile-title">TechFlow Landing Page</div>
+                <div class="work-tile-text">Hero visuals and layout for a SaaS homepage.</div>
+              </div>
+              <div class="work-tag">Web · UI</div>
+            </div>
+
+            <div class="work-tile" data-project="4">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=800&q=80" alt="Monochrome Album Cover" />
+                  <div class="work-tools-overlay">Photoshop · Illustrator</div>
+                </div>
+                <div class="work-tile-title">Monochrome Album Cover</div>
+                <div class="work-tile-text">Minimal typography-led artwork for a music release.</div>
+              </div>
+              <div class="work-tag">Artwork</div>
+            </div>
+
+            <div class="work-tile" data-project="5">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" alt="Festival Identity System" />
+                  <div class="work-tools-overlay">Illustrator · InDesign</div>
+                </div>
+                <div class="work-tile-title">Festival Identity System</div>
+                <div class="work-tile-text">Visual system for posters, tickets, and signage.</div>
+              </div>
+              <div class="work-tag">Brand System</div>
+            </div>
+
+            <div class="work-tile" data-project="6">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Product Launch Graphics" />
+                  <div class="work-tools-overlay">Photoshop · Ceros</div>
+                </div>
+                <div class="work-tile-title">Product Launch Graphics</div>
+                <div class="work-tile-text">Launch assets for a digital product campaign.</div>
+              </div>
+              <div class="work-tag">Campaign</div>
+            </div>
+
+            <div class="work-tile" data-project="7">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=800&q=80" alt="Editorial Layout – City Stories" />
+                  <div class="work-tools-overlay">InDesign · Photoshop</div>
+                </div>
+                <div class="work-tile-title">Editorial Layout – City Stories</div>
+                <div class="work-tile-text">Magazine-style spreads mixing type and photography.</div>
+              </div>
+              <div class="work-tag">Layout</div>
+            </div>
+
+            <div class="work-tile" data-project="8">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80" alt="UI Kit – Mobile Dash" />
+                  <div class="work-tools-overlay">Figma · XD</div>
+                </div>
+                <div class="work-tile-title">UI Kit – Mobile Dash</div>
+                <div class="work-tile-text">Component set and icons for a mobile dashboard.</div>
+              </div>
+              <div class="work-tag">UI Kit</div>
+            </div>
+
+            <div class="work-tile" data-project="9">
+              <div>
+                <div class="work-thumb">
+                  <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" alt="Social Motion Snippets" />
+                  <div class="work-tools-overlay">After Effects · Premiere Pro</div>
+                </div>
+                <div class="work-tile-title">Social Motion Snippets</div>
+                <div class="work-tile-text">Short motion graphics for social highlights.</div>
+              </div>
+              <div class="work-tag">Motion</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT PANEL -->
+        <section class="panel about-panel hidden" id="about-panel" aria-label="About me">
+          <div class="section-header">
+            <div>
+              <div class="section-title">About Me</div>
+              <div class="section-subtitle">Skills, education, experience &amp; contact.</div>
+            </div>
+            <button class="btn-back" id="btn-back-about">
+              ← Back to intro
+            </button>
+          </div>
+
+          <div class="about-grid">
+            <!-- 1. CONTACT (first card, with square photo) -->
+            <div class="about-card">
+              <div class="about-title">Contact</div>
+              <div class="about-contact-photo">
+                <img src="your-photo.jpg" alt="Mohanraj" />
+              </div>
+              <div class="contact-line">
+                <span class="contact-label">Name</span>
+                Mohanraj Subramani
+              </div>
+              <div class="contact-line">
+                <span class="contact-label">Email</span>
+                your.email@example.com
+              </div>
+              <div class="contact-line">
+                <span class="contact-label">Mobile</span>
+                +91-XXXXXXXXXX
+              </div>
+              <div class="contact-line">
+                <span class="contact-label">Location</span>
+                Open to remote work worldwide
+              </div>
+              <div class="contact-line">
+                <span class="contact-label">Social</span>
+                Behance · Dribbble · Instagram
+              </div>
+            </div>
+
+            <!-- 2. SKILLS WITH PROGRESS BARS -->
+            <div class="about-card">
+              <div class="about-title">Skill Sets</div>
+
+              <div class="skill-row" style="--level: 95%;">
+                <div class="skill-name">
+                  <span>Photoshop</span>
+                  <span>95%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" style="--level: 92%;">
+                <div class="skill-name">
+                  <span>Illustrator</span>
+                  <span>92%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" style="--level: 90%;">
+                <div class="skill-name">
+                  <span>InDesign</span>
+                  <span>90%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" style="--level: 88%;">
+                <div class="skill-name">
+                  <span>Figma / XD</span>
+                  <span>88%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" style="--level: 85%;">
+                <div class="skill-name">
+                  <span>Premiere Pro / After Effects</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" style="--level: 85%;">
+                <div class="skill-name">
+                  <span>HTML / CSS / Bootstrap</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="skill-row" style="--level: 80%;">
+                <div class="skill-name">
+                  <span>JavaScript / jQuery</span>
+                  <span>80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. EDUCATION -->
+            <div class="about-card">
+              <div class="about-title">Education</div>
+              <ul class="about-list">
+                <li>
+                  <strong>Bachelor’s in Computer Science</strong>
+                  <div class="about-sub">Your University Name · 20XX – 20XX</div>
+                </li>
+                <li>
+                  <strong>Diploma in Graphic &amp; Web Design</strong>
+                  <div class="about-sub">Your Institute Name · 20XX – 20XX</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 4. EXPERIENCE -->
+            <div class="about-card">
+              <div class="about-title">Experience</div>
+              <ul class="about-list">
+                <li>
+                  <strong>Senior Graphic Designer</strong>
+                  <div class="about-sub">Company / Agency · 20XX – Present</div>
+                </li>
+                <li>
+                  <strong>Graphic &amp; Front‑End Designer</strong>
+                  <div class="about-sub">Company / Freelance · 20XX – 20XX</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="gallery-backdrop" id="gallery-modal">
+    <div class="gallery-modal">
+      <div class="gallery-header">
+        <div class="gallery-title" id="gallery-title">Project title</div>
+        <button class="gallery-close" id="gallery-close">Close</button>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-main">
+          <img id="gallery-main-img" src="" alt="Project image" />
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen image viewer -->
+  <div class="fullscreen-backdrop" id="fullscreen-viewer">
+    <img id="fullscreen-img" class="fullscreen-img" src="" alt="Full screen view" />
+  </div>
+
+  <script>
+    // Role animation
+    const roles = ["Graphic Designer", "Front-End Developer"];
+    const roleElement = document.getElementById("role-text");
+    let currentIndex = 0;
+
+    function switchRole() {
+      roleElement.style.opacity = 0;
+      roleElement.style.transform = "translateY(6px)";
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % roles.length;
+        roleElement.textContent = roles[currentIndex];
+        roleElement.style.opacity = 1;
+        roleElement.style.transform = "translateY(0)";
+      }, 300);
+    }
+
+    roleElement.style.opacity = 1;
+    roleElement.style.transform = "translateY(0)";
+    roleElement.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+    setInterval(switchRole, 3000);
+
+    const heroPanel = document.getElementById("hero-panel");
+    const workPanel = document.getElementById("work-panel");
+    const aboutPanel = document.getElementById("about-panel");
+
+    const btnViewWork = document.getElementById("btn-view-work");
+    const btnAbout = document.getElementById("btn-about");
+    const btnBackWork = document.getElementById("btn-back-work");
+    const btnBackAbout = document.getElementById("btn-back-about");
+
+    btnViewWork.addEventListener("click", () => {
+      heroPanel.classList.remove("active");
+      heroPanel.classList.add("hidden-left");
+      workPanel.classList.remove("hidden");
+      workPanel.classList.add("active");
+    });
+
+    btnAbout.addEventListener("click", () => {
+      heroPanel.classList.remove("active");
+      heroPanel.classList.add("hidden-right");
+      aboutPanel.classList.remove("hidden");
+      aboutPanel.classList.add("active");
+    });
+
+    btnBackWork.addEventListener("click", () => {
+      workPanel.classList.remove("active");
+      workPanel.classList.add("hidden");
+      heroPanel.classList.remove("hidden-left", "hidden-right");
+      heroPanel.classList.add("active");
+    });
+
+    btnBackAbout.addEventListener("click", () => {
+      aboutPanel.classList.remove("active");
+      aboutPanel.classList.add("hidden");
+      heroPanel.classList.remove("hidden-left", "hidden-right");
+      heroPanel.classList.add("active");
+    });
+
+    // Gallery data per project
+    const projectGalleries = [
+      [
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80"
+      ],
+      [
+        "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=1200&q=80"
+      ]
+    ];
+
+    // Gallery modal references
+    const galleryModal = document.getElementById("gallery-modal");
+    const galleryTitle = document.getElementById("gallery-title");
+    const galleryMainImg = document.getElementById("gallery-main-img");
+    const galleryThumbs = document.getElementById("gallery-thumbs");
+    const galleryClose = document.getElementById("gallery-close");
+
+    const fullscreenViewer = document.getElementById("fullscreen-viewer");
+    const fullscreenImg = document.getElementById("fullscreen-img");
+
+    let currentGalleryImages = [];
+    let currentGalleryIndex = 0;
+
+    function openGallery(projectIndex, title) {
+      currentGalleryImages = projectGalleries[projectIndex] || [];
+      currentGalleryIndex = 0;
+
+      galleryTitle.textContent = title;
+      galleryThumbs.innerHTML = "";
+
+      currentGalleryImages.forEach((src, idx) => {
+        const thumb = document.createElement("div");
+        thumb.className = "gallery-thumb" + (idx === 0 ? " active" : "");
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = title + " thumbnail " + (idx + 1);
+        thumb.appendChild(img);
+        thumb.addEventListener("click", () => setGalleryImage(idx));
+        galleryThumbs.appendChild(thumb);
+      });
+
+      if (currentGalleryImages[0]) {
+        galleryMainImg.src = currentGalleryImages[0];
+      }
+
+      galleryModal.classList.add("open");
+    }
+
+    function setGalleryImage(index) {
+      currentGalleryIndex = index;
+      galleryMainImg.src = currentGalleryImages[index];
+      Array.from(galleryThumbs.children).forEach((el, i) => {
+        el.classList.toggle("active", i === index);
+      });
+    }
+
+    galleryClose.addEventListener("click", () => {
+      galleryModal.classList.remove("open");
+    });
+
+    galleryModal.addEventListener("click", (e) => {
+      if (e.target === galleryModal) {
+        galleryModal.classList.remove("open");
+      }
+    });
+
+    galleryMainImg.addEventListener("click", () => {
+      if (!currentGalleryImages[currentGalleryIndex]) return;
+      fullscreenImg.src = currentGalleryImages[currentGalleryIndex];
+      fullscreenViewer.classList.add("open");
+    });
+
+    fullscreenViewer.addEventListener("click", () => {
+      fullscreenViewer.classList.remove("open");
+    });
+
+    // Attach tile clicks → open gallery
+    document.querySelectorAll(".work-tile").forEach((tile, idx) => {
+      tile.addEventListener("click", () => {
+        const titleEl = tile.querySelector(".work-tile-title");
+        const title = titleEl ? titleEl.textContent : "Project";
+        openGallery(idx, title);
+      });
+    });
+  </script>
+</body>
+</html>
